@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Інтерактивна JavaScript-лабораторія українською: редагуй код, запускай і спостерігай за значеннями, типами та функціями.">
+  <title>JS Лабораторія — побач, як працює код</title>
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <link rel="stylesheet" href="./styles.css">
+  <!-- У src теж запускаємо готову збірку; build переписує шлях для кореня. -->
+  <script src="../app.js" defer></script>
+</head>
+<body>
+  <a href="#workspace" class="skip-link">Перейти до редактора</a>
+  <header class="app-header">
+    <a class="brand" href="#variables" aria-label="JS Лабораторія, перша тема"><span class="brand-mark">JS</span><span>Лабораторія<small>Full-stack · 10 клас</small></span></a>
+    <div class="header-note">Зміни код. Запусти. Зрозумій результат.</div>
+    <button class="quiet-button" id="help-button" type="button">Як користуватися</button>
+  </header>
+  <nav class="mode-tabs" role="tablist" aria-label="Режими лабораторії">
+    <button id="mode-basics" role="tab" type="button" aria-selected="true" aria-controls="basics-pane">Основи JavaScript</button>
+    <button id="mode-page" role="tab" type="button" aria-selected="false" aria-controls="page-pane">HTML + CSS + JS</button>
+    <span>Окремі досліди та справжня сторінка</span>
+  </nav>
+  <div class="app-layout" id="basics-pane" role="tabpanel" aria-labelledby="mode-basics">
+    <aside class="sidebar">
+      <p class="nav-caption">Досліди з JavaScript</p>
+      <nav id="lesson-nav" aria-label="Теми лабораторії"></nav>
+      <p class="sidebar-note">Почни зі змінних або обери тему. Кожен дослід можна змінювати.</p>
+      <div class="sidebar-footer"><span class="local-dot"></span>Твій код зберігається<br>лише в цьому браузері.</div>
+    </aside>
+    <main id="workspace" tabindex="-1">
+      <section class="lesson-heading" aria-labelledby="lesson-title">
+        <p class="eyebrow" id="lesson-count"></p>
+        <h1 id="lesson-title"></h1>
+        <p id="lesson-subtitle" class="lesson-subtitle"></p>
+        <p id="lesson-explanation" class="explanation"></p>
+        <details id="lesson-guide" class="lesson-guide"><summary>Пояснення крок за кроком</summary><dl id="lesson-points"></dl></details>
+        <div class="lesson-cases"><label for="lesson-case">Порівняй на прикладах</label><select id="lesson-case"></select><p id="case-description"></p></div>
+      </section>
+      <div class="workspace-grid">
+        <section class="editor-panel" aria-labelledby="editor-title">
+          <div class="panel-toolbar"><h2 id="editor-title"><span class="file-dot"></span>Твій код <span class="filename">experiment.js</span></h2><div class="editor-controls"><button type="button" class="mini-button" id="focus-editor">Редагувати</button><button type="button" class="mini-button" id="simple-editor" aria-pressed="false">Простий редактор</button><div class="font-buttons"><button type="button" id="font-smaller" title="Зменшити шрифт коду" aria-label="Зменшити шрифт коду">A−</button><button type="button" id="font-larger" title="Збільшити шрифт коду" aria-label="Збільшити шрифт коду">A+</button></div></div></div>
+          <div id="editor" aria-label="Редактор JavaScript"></div>
+          <div class="run-toolbar"><button type="button" class="primary-button" id="run-button">▶ Запустити</button><button type="button" class="stop-button" id="stop-button" hidden>Зупинити</button><span id="run-status" role="status" aria-live="polite"></span><span class="shortcut">Ctrl / ⌘ + Enter</span></div>
+          <div class="editor-actions"><button type="button" class="text-button" id="reset-button">↺ Скинути приклад</button><button type="button" class="text-button" id="download-button">Завантажити .js ↓</button><span id="save-status">Збереження локальне</span></div>
+        </section>
+        <section class="observer-panel" aria-labelledby="observer-title">
+          <div class="panel-toolbar"><h2 id="observer-title">Значення та типи</h2><span class="type-caption">typeof</span></div>
+          <div class="trace-toolbar"><button type="button" id="first-step" aria-label="Перший крок" title="Перший крок">↤</button><button type="button" id="prev-step" aria-label="Попередній крок" title="Попередній крок">←</button><button type="button" id="play-steps" aria-label="Відтворити кроки" title="Відтворити кроки">▶</button><button type="button" id="next-step" aria-label="Наступний крок" title="Наступний крок">→</button><span id="step-count">Ще немає кроків</span></div>
+          <label class="range-label" for="step-range">Перегляд записаного виконання</label><input id="step-range" type="range" min="0" max="0" value="0" disabled>
+          <p id="step-label" class="step-label">Запусти код, щоб побачити значення.</p>
+          <div id="function-event" class="function-event" hidden></div>
+          <div id="variables" class="variables" aria-label="Значення змінних на вибраному кроці"></div>
+          <p class="trace-note">Після запуску переглядай записані кроки. Підсвічений рядок уже виконано; це навчальний перегляд, не повний налагоджувач.</p>
+        </section>
+      </div>
+      <section class="console-panel" aria-labelledby="console-title"><div class="panel-toolbar"><h2 id="console-title">Консоль <span class="filename">console.log()</span></h2><span id="console-count">0 повідомлень</span></div><div id="console-output" class="console-output" role="log" aria-label="Повідомлення консолі"></div><div id="error-box" class="error-box" role="alert" hidden></div></section>
+      <section class="experiment-panel" aria-labelledby="experiment-title"><div class="experiment-body"><p class="eyebrow">Твоя маленька зміна</p><h2 id="experiment-title">Спробуй самостійно</h2><p id="experiment-text"></p><details id="hint-details"><summary>Потрібна підказка?</summary><p id="hint-text"></p></details></div><div class="experiment-check"><button type="button" class="check-button" id="check-button">Перевірити дослід</button><p id="check-feedback" role="status" aria-live="polite">Зміни код і перевір свою ідею.</p></div></section>
+      <footer class="lesson-footer"><div><strong>Розібратися глибше</strong><a id="mdn-link" target="_blank" rel="noopener noreferrer">MDN ↗</a><a id="info-link" target="_blank" rel="noopener noreferrer">JavaScript.info українською ↗</a></div><p>Тут — синхронний JavaScript і записані кроки. Для роботи з DOM та подіями відкрий вкладку «HTML + CSS + JS» угорі.</p></footer>
+    </main>
+  </div>
+  <main id="page-pane" class="page-workshop" role="tabpanel" aria-labelledby="mode-page" tabindex="-1" hidden>
+    <section class="page-heading">
+      <div><p class="eyebrow">Сторінка як навчальний майданчик</p><h1>HTML, CSS і JavaScript разом</h1><p class="lesson-subtitle">Редагуй файли зліва, натискай кнопки на сторінці справа й спостерігай за результатом.</p></div>
+      <div class="scenario-picker"><label for="page-scenario">Готовий дослід</label><select id="page-scenario"></select></div>
+    </section>
+    <p id="page-scenario-description" class="scenario-description"></p>
+    <section class="source-inspector" aria-labelledby="inspect-title">
+      <div class="inspect-toolbar"><h2 id="inspect-title">Знайди елемент у коді</h2><button type="button" id="page-inspect" aria-pressed="false"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 3v16l4-4 3 6 3-1-3-6 7-1L4 3Z"/></svg><span id="inspect-button-label">Увімкнути наведення</span></button><button type="button" id="inspect-release" class="mini-button" hidden>Зняти фіксацію</button><span id="inspect-selection" role="status">Наведи на елемент після ввімкнення режиму.</span></div>
+      <p class="inspect-help">У цьому режимі наведення або фокус клавішею Tab підсвічує код, а натискання фіксує вибір. Вимкни режим, щоб користуватися кнопками сторінки.</p>
+      <div id="inspect-links" class="inspect-links" hidden></div>
+      <p class="inspect-help">HTML — відповідний елемент; CSS — правила, селектори яких зараз збігаються з ним (не лише переможці каскаду); JS — прямі текстові DOM-селектори та використання знайдених змінних. Успадкування стилів і всі непрямі залежності JS тут не простежуються.</p>
+    </section>
+    <div class="page-actions"><button type="button" id="page-apply" class="primary-button">↻ Оновити сторінку</button><label class="auto-label"><input type="checkbox" id="page-auto">Автооновлення</label><span id="page-run-status" role="status" aria-live="polite">Готово до запуску</span><button type="button" id="page-reset" class="text-button">Скинути всі три файли</button><button type="button" id="page-download" class="text-button">Завантажити сторінку ZIP ↓</button></div>
+    <div class="page-workspace">
+      <section class="page-code-panel" aria-label="Файли тренувальної сторінки">
+        <div class="page-file-tabs" role="tablist" aria-label="Файл для редагування"><button id="file-tab-html" type="button" role="tab" aria-controls="page-editor-html" aria-selected="false">index.html</button><button id="file-tab-css" type="button" role="tab" aria-controls="page-editor-css" aria-selected="false">styles.css</button><button id="file-tab-js" type="button" role="tab" aria-controls="page-editor-js" aria-selected="true">app.js</button></div>
+        <div class="page-editor-tools"><span id="page-file-hint"></span><button type="button" class="mini-button" id="page-format" hidden>Форматувати CSS</button><button type="button" class="mini-button" id="page-focus">Редагувати</button><button type="button" class="mini-button" id="page-simple" aria-pressed="false">Простий редактор</button></div>
+        <div class="page-editor" id="page-editor-html" role="tabpanel" aria-labelledby="file-tab-html" hidden></div><div class="page-editor" id="page-editor-css" role="tabpanel" aria-labelledby="file-tab-css" hidden></div><div class="page-editor" id="page-editor-js" role="tabpanel" aria-labelledby="file-tab-js"></div>
+        <div class="page-editor-footer"><span id="page-save-status">Локальні чернетки трьох файлів</span><span>Оновлення запускає JS спочатку</span></div>
+      </section>
+      <section class="preview-panel" aria-label="Перегляд тренувальної сторінки">
+        <div class="panel-toolbar"><h2>Твоя сторінка <span class="filename">ізольований перегляд</span></h2><div class="viewport-buttons"><button id="preview-wide" type="button" aria-pressed="true">Широкий</button><button id="preview-mobile" type="button" aria-pressed="false">390 px</button></div></div>
+        <div class="connection-bar"><span>index.html підключає:</span><code id="connection-css">styles.css</code><code id="connection-js">app.js</code></div>
+        <div class="preview-surface"><div id="page-preview-host"></div></div>
+        <p class="preview-note">Кнопки й форма працюють усередині сторінки. Прокручуй її за потреби. Зовнішні ресурси та надсилання форм заблоковано.</p>
+      </section>
+    </div>
+    <div class="page-observers">
+      <section class="console-panel page-console" aria-labelledby="page-console-title"><div class="panel-toolbar"><h2 id="page-console-title">Консоль сторінки</h2><span id="page-console-count">0 повідомлень</span><button type="button" class="mini-button" id="page-clear-console">Очистити</button></div><div id="page-console-output" class="console-output" role="log" aria-label="Консоль тренувальної сторінки"></div><div id="page-error-box" class="error-box" role="alert" hidden></div></section>
+      <section class="page-watch" aria-label="Значення та типи в коді сторінки"><div class="panel-toolbar"><h2>Що зараз у JavaScript</h2><span class="type-caption">значення · typeof</span></div><div id="page-values" class="variables"></div></section>
+    </div>
+    <section class="page-tasks"><h2>Що спробувати</h2><ol><li>Зміни registered, натисни «Оновити сторінку», а потім «Додати учасника» на самій сторінці.</li><li>У styles.css зміни фон, відступи або кількість колонок. Порівняй широкий і вузький вигляд.</li><li>В HTML прибери підключення styles.css або app.js. Що перестало працювати? Поверни рядок назад.</li><li>Обери готовий дослід із помилкою. Знайди причину й виправ код самостійно.</li></ol><p>У прев’ю файли styles.css і app.js підставляються з редакторів у пам’яті. Експорт ZIP містить звичайні три файли з реальними link і script. Це не повна пісочниця всіх вебтехнологій: модулі, async, класи та завантаження з мережі тут поки не підтримуються.</p></section>
+  </main>
+  <dialog id="help-dialog"><div class="dialog-heading"><h2>Маленькі досліди, справжній JavaScript</h2><button type="button" id="close-help" aria-label="Закрити підказку">✕</button></div><ol><li>Обери тему та прочитай коротке пояснення.</li><li>Редагуй код зліва. Спробуй змінити одне число або прибрати лапки.</li><li>Натисни «Запустити». Праворуч побачиш значення та їхні справжні типи.</li><li>Кнопками й повзунком переглядай записані кроки. Усередині функції видно її параметри та результат return.</li><li>Виконай маленький дослід унизу. Підказка та скидання прикладу завжди поруч.</li></ol><p>У вкладці «HTML + CSS + JS» редагуй три файли готової сторінки, натискай «Оновити сторінку» та перевіряй її кнопки. Спробуй готові досліди з помилками. Тут є DOM і події, а замість записаних кроків — поточні значення та консоль.</p><p>У режимі «Основи JavaScript» код виконується в окремому Worker усередині ізольованого iframe. Є обмеження часу, кількості кроків і повідомлень. Мережа, DOM, таймери й модулі в цьому режимі недоступні.</p><p>Натисни «Редагувати», щоб поставити курсор у код. Якщо введення не працює, обери «Простий редактор» — звичайне текстове поле з тим самим кодом. Під час відкриття index.html як локального файла він увімкнений за замовчуванням, якщо раніше не обрано інший режим. Кнопка «З підсвічуванням» повертає редактор коду. Ctrl / ⌘ + Enter запускає код. Для клавіатурного виходу з редактора натисни Escape, потім Tab. Зміни зберігаються тільки локально й нікому не надсилаються.</p><button type="button" class="primary-button" id="start-learning">Зрозуміло, спробую</button></dialog>
+</body>
+</html>
