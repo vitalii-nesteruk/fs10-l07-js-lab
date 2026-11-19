@@ -60,7 +60,7 @@ test('Runtime and syntax errors remain understandable',()=>{
   assert.throws(()=>instrument('const __jslab_tick = 1;'),/зарезервовано/);
 });
 test('Infinite loop hits finite trace limit',()=>{const result=run('while(true) {}');assert.ok(result.error);assert.equal(result.steps.length,240);});
-test('All seven challenge solutions pass',()=>{
+test('All challenge solutions pass',()=>{
   const solutions={
     variables:lessons[0].code.replace('let registered = 8','let registered = 9'),
     types:lessons[1].code.replace('"120"','120').replace('"true"','true'),
@@ -68,7 +68,11 @@ test('All seven challenge solutions pass',()=>{
     conditions:lessons[3].code.replace('registered = 12','registered = 11'),
     functions:lessons[4].code+'\nconst third = freePlaces(10,7); console.log(third);',
     arrays:lessons[5].code.replace('[5, 8, 10]','[9, 8, 10]'),
-    loops:lessons[6].code.replace('[5, 8, 10]','[5, 8, 10, 7]')
+    loops:lessons[6].code.replace('[5, 8, 10]','[5, 8, 10, 7]'),
+    'array-methods':lessons[7].code.replace('>= 10','>= 8'),
+    objects:lessons[8].code.replace('members + 1','members + 2'),
+    closures:lessons[9].code.replace('count = 0','count = 5'),
+    context:lessons[10].code.replace('bind(web)','bind(robotics)')
   };
   for(const lesson of lessons){const result=run(solutions[lesson.id]);assert.equal(result.error,null,lesson.id);assert.equal(lesson.check(globals(result),result),true,lesson.id);}
 });

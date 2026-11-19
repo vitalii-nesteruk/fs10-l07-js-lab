@@ -1,3 +1,5 @@
+import {nextLessons} from './next-lessons.js';
+
 export const lessons=[
   {
     id:'variables',title:'Змінні',subtitle:'Дай значенню ім’я та простеж за зміною.',level:'Почни тут',
@@ -68,5 +70,6 @@ export const lessons=[
     check:v=>v.scores?.kind==='array'&&v.scores.items.map(x=>x.value).join(',')==='5,8,10,7'&&v.sum?.value==='30',
     success:'Чотири повторення дали 5 + 8 + 10 + 7 = 30. Новий елемент не потребував нового рядка додавання.',
     mdn:'https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/Loops',info:'https://uk.javascript.info/while-for'
-  }
+  },
+  ...nextLessons
 ];
